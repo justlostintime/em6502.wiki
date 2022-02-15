@@ -35,7 +35,8 @@ Both of these were used as the default profile computer.
 
 The basic and monitor have been modified and extended\
 by me. Both are open sourced!\
-It also provides emulators for ct65 devices including the sd interface.\
+It also provides emulators for SS-50 ct6502
+Device Emulation  including the PIA  sd Ardiuno interface. and Serial monitor interface
 for now.\
 This environment will emulate a clock speed of about 3-4mhz at best on a 1.2ghz cpu
 ![6502emulator](https://user-images.githubusercontent.com/2708327/154165566-bbf2f34c-3fe9-420d-b196-e67cb7416e9c.png)
