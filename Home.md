@@ -16,6 +16,9 @@ ppa:gambas-team/gambas-daily to your system's Software Sources. (Read about inst
    sudo apt install gambas3
 ```
 Everything one needs to develope 6502 applications\
+
+Symbolic debugging, memory monitoring etc.
+
 It includes a portable system monitor and tiny basic.\
 Corsham Techologies, LLC 6502 monitor CTMON65\
 CTMON65 rev 0.3\
@@ -29,5 +32,6 @@ by me. Both are open sourced!\
 It also provides emulators for ct65 devices including the sd interface.\
 for now.\
 This environment will emulate a clock speed of about 3-4mhz at best on a 1.2ghz cpu
+![6502emulator](https://user-images.githubusercontent.com/2708327/154165566-bbf2f34c-3fe9-420d-b196-e67cb7416e9c.png)
 
 Will add more information soon
