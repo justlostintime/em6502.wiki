@@ -17,15 +17,21 @@ ppa:gambas-team/gambas-daily to your system's Software Sources. (Read about inst
 ```
 Everything one needs to develope 6502 applications\
 
-Symbolic debugging, memory monitoring etc.
+Symbolic debugging, memory monitoring etc. Virtual device development support. Edit and assemble projects right in the IDE.
+
+The is written in pure gambas3, One of the most amazing open source projects. 
+Thanks to the efforts of Benoît Minisini a most amazing developer.
+The JIT built in is the speed!
 
 It includes a portable system monitor and tiny basic.\
+Both of which were modified slightly for this environment.\
 Corsham Techologies, LLC 6502 monitor CTMON65\
 CTMON65 rev 0.3\
 09/20/2018 by Bob Applegate K2UT, bob@corshamtech.com\
 Bob's Tiny BASIC v1.0.1
+https://github.com/CorshamTech/6502-Tiny-BASIC.
 
-https://github.com/CorshamTech/6502-Tiny-BASIC
+Both of these were used as the default profile computer.
 
 The basic and monitor have been modified and extended\
 by me. Both are open sourced!\
