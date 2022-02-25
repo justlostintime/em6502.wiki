@@ -1,12 +1,13 @@
-Welcome to the 6502Emulator-DevEnv wiki!
+# Welcome to the 6502Emulator-DevEnv wiki!
 
-This requires the latest build of Gambas3
+## NEW
+ Added instruction level profiling, reporting the total cycle count for each line of assembler code. See the Profiling menu entry under the Debugging main menu.
 
 # 6502Emulator-DevEnv
-This emulator Development environment is written in gambas3
-you will need the latest gambas build from
+This emulator's Development environment is written in Gambas3
+you will need the latest gambas Daily build from gambas-daily PPA or 3.17 version.
 
-Adding this PPA to your system
+## Adding this PPA to your system
 You can update your system with this PPA by adding 
 ppa:gambas-team/gambas-daily to your system's Software Sources. (Read about installing)
 ```
