@@ -2,6 +2,11 @@
 
 ## NEW
  Added instruction level profiling, reporting the total cycle count for each line of assembler code. See the Profiling menu entry under the Debugging main menu.
+ Added CLI interface such that from the command line it is possible to directly start any computer configuration.
+ example:
+```
+  6502 -c Default
+```
 
 # 6502Emulator-DevEnv
 This emulator's Development environment is written in Gambas3
