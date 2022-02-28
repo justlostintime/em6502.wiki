@@ -8,6 +8,8 @@
 ```
   6502 -c Default
 ```
+# NOTE
+The ~/6502 directory is created and contains the default config information.
 
 # 6502Emulator-DevEnv
 This emulator's Development environment is written in Gambas3
