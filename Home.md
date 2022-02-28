@@ -1,6 +1,7 @@
-# Welcome to the 6502Emulator-DevEnv wiki!
+# Welcome to the 6502 Emulator DevEnv wiki!
 
 ## NEW
+ Updated cli support -- does not crash anymore
  Added instruction level profiling, reporting the total cycle count for each line of assembler code. See the Profiling menu entry under the Debugging main menu.
  Added CLI interface such that from the command line it is possible to directly start any computer configuration.
  example:
