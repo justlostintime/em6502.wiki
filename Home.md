@@ -9,12 +9,12 @@
  Added CLI interface such that from the command line it is possible to directly start any computer configuration.
  example:
 ```
-  6502 -c Default
+  em6502 -c Default
 ```
 # NOTE
 The ~/6502 directory is created and contains the default config information.
 
-# 6502Emulator-DevEnv
+# 6502/65C02 Emulator-DevEnv
 This emulator's Development environment is written in Gambas3
 you will need the latest gambas Daily build from gambas-daily PPA or 3.17 version.
 
