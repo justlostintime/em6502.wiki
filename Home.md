@@ -1,4 +1,4 @@
-# Welcome to the 6502 Emulator DevEnv wiki!
+# Welcome to the 6502/65C02 Emulator DevEnv wiki!
 
 ## NEW
  Updated Gambas3 Changed how GUI events are polled, you must update to the latest EM6502 as with the latest daily Gambas build
