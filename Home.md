@@ -2,7 +2,9 @@
 
 ## NEW
  Updated Gambas3 Changed how GUI events are polled, you must update to the latest EM6502 as with the latest daily Gambas build
- the emulator stopped working, the latest em6502 is patched to bypass this
+ the emulator stopped working, the latest em6502 is patched to bypass this.
+
+ Now supporting 65C02 Instructions and provide XA assembler project info.
 
  Updated cli support -- does not crash anymore
  Added instruction level profiling, reporting the total cycle count for each line of assembler code. See the Profiling menu entry under the Debugging main menu.
