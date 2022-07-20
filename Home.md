@@ -28,8 +28,15 @@ ppa:gambas-team/gambas-daily to your system's Software Sources. (Read about inst
    sudo apt-get update
    
    sudo apt install gambas3
+
+Then add this repository to get binary version of em6502
+
+curl -s --compressed "https://raw.githubusercontent.com/justlostintime/ppa/main/ubuntu/KEY.gpg" | sudo apt-key add -
+sudo curl -s --compressed -o /etc/apt/sources.list.d/gsh.list "https://raw.githubusercontent.com/justlostintime/ppa/main/ubuntu/gsh.list"
+sudo apt update
+sudo apt install em6502
 ```
-Everything one needs to develope 6502 applications\
+Everything one needs to develop 6502 applications\
 
 Symbolic debugging, memory monitoring etc. Virtual device development support. Edit and assemble projects right in the IDE.
 
