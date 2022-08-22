@@ -19,98 +19,88 @@ The device can raise a number of different events to the cpu.
 Or receive a number of events from the CPU.
 Looking at the Device Template can be seen the events that can be raised by a device.
 ```
-'
-' Fast unsafe can be define to improve the performance after the device has been debugged
-' Specifying this will cause the code to be translated to c code and then compiled
-'
-fast unsafe
+'Gambas class definition - 6502 device prototype
+'Released Under:
+'  GNU GENERAL Public LICENSE
+'  Version 3, 29 June 2007
+'  See project license file.
 
-' These are the possible interruptsevents the device may raise to the cpu
-' Example usage:
-' if Button Press then Raise IRQ()
-'
-Event RESET()		        ' Indicate a reset to the cpu
-Event IRQ()			' Indicate an IRQ to cpu
-Event NMI()			' Indicate an NMI to cpu
-Event Halt()			' Halt and terminate the cpu/computer session 
+Fast Unsafe
 
-' These are the memory constraints this device will occupy in the 6502 memory map
-'
-Public MemoryStart As Long = 0                    ' Start of this block of memory
-Public MemoryEnd As Long = 0                      ' End of valid memory
-Public MemoryLen As Long = 0                      ' Length of this memory block
+Property MemoryStart As Long use $MemoryStart = 0                    ' Start of this block of memory
+Property MemoryEnd As Long use $MemoryEnd = 0                        ' If this is zero then the device has no mapped memory
+Property MemoryLen As Long use $MemoryLen = 0                        ' Length of this memory block
 
-' If required a direct link to the CPU is provided if this property is defined.
-' It is set by the Computer during the definition of the configuration.
-'
-Property TheCpu as Variant use $TheCpu
+'' If required the Device may request a secondary control address area
+'' See MMU for example This is Looked for  by the CPU as configuration time.
+'Property IoAddress as long use $IoAddress = 0                       ' IoAddress control area
+'Property IoLength as long  use $IoLength  = 5                       ' IoAddress Space Length
 
-' In the Default configuration IO devices should map 16 bytes of memory standard.
+'This is an example of memory implementation but is not required, if your device does something else
+'see the reset button example
+DevMemory as byte[]
 
-' Define an actual memory block, only needed if you device emulates some type of memory
-Public Mem As New Byte[100]                              ' The actual memory
+Property read Name as string use $name
 
-'These are required and provided by you .. see _new()
-Property Read Name As String Use $Name		' Every device gets a name
+Event IRQ()                                ' Device can create an IRQ
+Event NMI()                                ' Device can create an NMI
+Event Reset()                              ' Device can force a reset of the CPU
+Event Halt(Reason as string)          ' A device can raise this event to terminate the computer session
 
-'This is expected to contain the text parameter list passed to your device
-'during configuration
-Property Read Parameters As String Use $Parameters  ' coma separated list of all loaded binaries
+public sub _new(address as long, len as long, parameters as string)
+  MyParms as string[] = split(parameters)                    ' any parameters you may need for your device
 
-'The emulator will pass the following information when your device is loaded
-' Start    This is the start location your device will occupy
-' Length   This is the number of memory mapped bytes required by your device
-' UserDefinedParameters - This is any configuration information your device requires at startup
-Public Sub _New(Start As Long, Length As Long, UserDefinedParameters As String)
+  $Name = "MyDevName"
+  debug $Name;;"Created with :";;address, len, parameters
+  $MemoryStart = address
+  $MemoryLen = len
+  $MemoryEnd = Address-len -1
+  DevMemory = new byte[$MemeoryLen]
 
-  MemoryStart = Start
-  MemoryEnd = start + Length - 1
-  MemoryLen = Length
-  Mem = New Byte[Length]                ' this is an example of needing memory, see the TTYSIM for ther example
-  $Name = "Widgit"                      ' this may be anything you like, but should be unique to your device
-  $Parameters = UserDefinedParameters   ' save the config parameters
-  'Debug $Name;;"Defined at : $"; Hex(Start, 6);"-$";Hex(MemoryEnd,6); " For length("; length; ")$"; Hex(length)
-
-End
-
-' the get is used by the emulator to request a byte from your device
-' this is an example of ram interface
-' The emulator validates the address for your device before it is called
-'
-Public Sub _get(memoryAddress As Long) As Byte
-
-  Return Mem[memoryAddress - MemoryStart]
-
-End
-
-' This is called by the emulator to pass a byte to your device
-' This is an example of simple memory
-'
-Public Sub _put(value As Byte, memoryAddress As Long)
-  'Debug "Store to "; hex(MemoryAddress,6) ;; "Value = ";Hex(value,2);; "Read = ";
-  Mem[memoryAddress - MemoryStart] = value
-  'Debug hex(Mem[memoryAddress - MemoryStart],2)
-End
-
-' The halt Public function will be called by the CPU if it is halted
-' Or shutdown. This is optional
-Public sub halt()
-  
-   error "My Widgit Halted"
-  
 end
 
-' This is required, and does not need to be changed
-' It validates the address before reads or writes
-' Not used in most cases during emulation
-' the emulator validates early
-'
+' See the RamMemory or the ResetButtom devices for examples
+public sub _get(address as long) as byte
+
+   debug "read ", address
+   return DevMemory[address]
+
+end
+
+' See the RamMemory or the ResetButtom devices for examples
+public sub _put(Value as byte, address as long)
+
+  debug "write",address, Value
+  devmemory[address] = value
+
+end
+
+'this can be called by other devices or the computer
+'the cpu keeps its own dictionary of device addresses
 Public Sub _InRange(Address As Long) As Boolean
 
-  If Address >= MemoryStart And If Address <= MemoryEnd Then
-      Return True
-  Endif
+' If Address >= $IoAddress and if address < $IoAddress + $IoLength then return true
+  If Address >= $MemoryStart And Address <= $MemoryEnd Then Return True
   Return False
 
 End
+
+' This will be called as the computer shuts down
+' Can be implemented if required to clean anything up
+Public sub halt()
+   ' close any open windows etc
+end
+
+' This is called when Cpu is reset
+' This shoud only change internal state
+Public Sub Reset()
+  Debug "Device Reset"
+end
+
+'The following is optional and will be called if the cpu calls to load a bin source
+'Should be a comma seperated list of files or parameters to be loaded or applied
+public sub load(Parmlist as string)
+  dim parameters as string[] = split(ParmList,",","",true,false)
+
+end
 ```
