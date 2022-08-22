@@ -2,8 +2,9 @@
 
 ## NEW
 Aug. 27 2022
- Gambas 3 Updated the byte code set, versions 1.1.19 reverts the bytecode for stable releases
+ Gambas3 Updated the byte code set, versions 1.1.19 reverts the bytecode for stable releases of Gambas3 3.17.3 and before.
 
+May 01 2022
  Updated Gambas3 Changed how GUI events are polled, you must update to the latest EM6502 as with the latest daily Gambas build
  the emulator stopped working, the latest em6502 is patched to bypass this.
 
