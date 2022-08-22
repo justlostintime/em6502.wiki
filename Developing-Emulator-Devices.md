@@ -18,7 +18,8 @@ Device supported Events.
 The device can raise a number of different events to the cpu.
 Or receive a number of events from the CPU.
 Looking at the Device Template can be seen the events that can be raised by a device.
-`'Gambas class definition - 6502 device prototype
+```
+'Gambas class definition - 6502 device prototype
 'Released Under:
 '  GNU GENERAL Public LICENSE
 '  Version 3, 29 June 2007
@@ -156,6 +157,5 @@ end
 public sub load(Parmlist as string)
   dim parameters as string[] = split(ParmList,",","",true,false)
 
-end``
-
+end
 ```
