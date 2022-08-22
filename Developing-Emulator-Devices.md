@@ -16,22 +16,37 @@ For this configuration devices should be developed for this range. But the devic
 
 Device supported Events.
 The device can raise a number of different events to the cpu.
-Looking at the Device Template can be seen the events that can be raised by a device. They are:
+Or receive a number of events from the CPU.
+Looking at the Device Template can be seen the events that can be raised by a device.
 ```
-' These are the possible interrupts the device may raise to the cpu
+'
+' Fast unsafe can be define to improve the performance after the device has been debugged
+' Specifying this will cause the code to be translated to c code and then compiled
+'
+fast unsafe
+
+' These are the possible interruptsevents the device may raise to the cpu
 ' Example usage:
 ' if Button Press then Raise IRQ()
 '
-Event RESET()		' Indicate a reset to the cpu
+Event RESET()		        ' Indicate a reset to the cpu
 Event IRQ()			' Indicate an IRQ to cpu
 Event NMI()			' Indicate an NMI to cpu
 Event Halt()			' Halt and terminate the cpu/computer session 
 
 ' These are the memory constraints this device will occupy in the 6502 memory map
+'
 Public MemoryStart As Long = 0                    ' Start of this block of memory
 Public MemoryEnd As Long = 0                      ' End of valid memory
 Public MemoryLen As Long = 0                      ' Length of this memory block
-In the Default configuration IO devices should map 16 bytes of memory standard.
+
+' If required a direct link to the CPU is provided if this property is defined.
+' It is set by the Computer during the definition of the configuration.
+'
+Property TheCpu as Variant use $TheCpu
+
+' In the Default configuration IO devices should map 16 bytes of memory standard.
+
 ' Define an actual memory block, only needed if you device emulates some type of memory
 Public Mem As New Byte[100]                              ' The actual memory
 
@@ -61,6 +76,7 @@ End
 ' the get is used by the emulator to request a byte from your device
 ' this is an example of ram interface
 ' The emulator validates the address for your device before it is called
+'
 Public Sub _get(memoryAddress As Long) As Byte
 
   Return Mem[memoryAddress - MemoryStart]
@@ -69,16 +85,26 @@ End
 
 ' This is called by the emulator to pass a byte to your device
 ' This is an example of simple memory
+'
 Public Sub _put(value As Byte, memoryAddress As Long)
   'Debug "Store to "; hex(MemoryAddress,6) ;; "Value = ";Hex(value,2);; "Read = ";
   Mem[memoryAddress - MemoryStart] = value
   'Debug hex(Mem[memoryAddress - MemoryStart],2)
 End
 
+' The halt Public function will be called by the CPU if it is halted
+' Or shutdown. This is optional
+Public sub halt()
+  
+   error "My Widgit Halted"
+  
+end
+
 ' This is required, and does not need to be changed
 ' It validates the address before reads or writes
 ' Not used in most cases during emulation
 ' the emulator validates early
+'
 Public Sub _InRange(Address As Long) As Boolean
 
   If Address >= MemoryStart And If Address <= MemoryEnd Then
