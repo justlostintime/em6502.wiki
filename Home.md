@@ -1,6 +1,9 @@
 # Welcome to the 6502/65C02 Emulator DevEnv wiki!
 
 ## NEW
+Aug. 27 2022
+ Gambas 3 Updated the byte code set, versions 1.1.19 reverts the bytecode for stable releases
+
  Updated Gambas3 Changed how GUI events are polled, you must update to the latest EM6502 as with the latest daily Gambas build
  the emulator stopped working, the latest em6502 is patched to bypass this.
 
