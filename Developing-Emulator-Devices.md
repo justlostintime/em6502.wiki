@@ -17,7 +17,7 @@ For this configuration devices should be developed for this range. But the devic
 Device supported Events.
 The device can raise a number of different events to the cpu.
 Looking at the Device Template can be seen the events that can be raised by a device. They are:
-
+```
 ' These are the possible interrupts the device may raise to the cpu
 ' Example usage:
 ' if Button Press then Raise IRQ()
@@ -87,3 +87,4 @@ Public Sub _InRange(Address As Long) As Boolean
   Return False
 
 End
+```
