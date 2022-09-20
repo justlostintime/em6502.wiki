@@ -1,6 +1,14 @@
 # Welcome to the 6502/65C02 Emulator DevEnv wiki!
 
 ## NEW
+Version 1.1.21
+ Ability to debug using Source code to set breakpoints and debug programs. 
+ Some updates to the Concurrent tiny basic interpreter. Improved performance by 60%
+ Added and fixed a few fun old time games.
+ Fixed a number of bugs with the virtual cpu instruction set....Oh boy.
+ Set the default interface to single screen again.
+ Lots of fun with old time assembly programs!
+
 Aug. 27 2022
  Gambas3 Updated the byte code set, versions 1.1.19 reverts the bytecode for stable releases of Gambas3 3.17.3 and before.
 
