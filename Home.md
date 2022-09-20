@@ -1,7 +1,7 @@
 # Welcome to the 6502/65C02 Emulator DevEnv wiki!
 
 ## NEW
-Version 1.1.21
+Version 1.1.21 - Sep 20,2022
 
  Ability to debug using Source code to set breakpoints and debug programs. 
  Some updates to the Concurrent tiny basic interpreter. Improved performance by 60%
