@@ -53,9 +53,9 @@ Everything one needs to develop 6502 applications\
 
 Symbolic debugging, memory monitoring etc. Virtual device development support. Edit and assemble projects right in the IDE.
 
-The is written in pure gambas3, One of the most amazing open source projects. 
+The emulator is written in pure gambas3, One of the most amazing open source projects. 
 Thanks to the efforts of Benoît Minisini a most amazing developer.
-The JIT built in is the speed!
+The JIT built into Gambas3 is what allows such awesome speed!
 
 It includes a portable system monitor and tiny basic.\
 Both of which were modified slightly for this environment.\
