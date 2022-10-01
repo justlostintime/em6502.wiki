@@ -8,13 +8,13 @@
 
 Version 1.1.20 IRQ/TASKING/IPC Support
 
-bob@corshamtech.com
+JustLostIntime@yahoo.com
+Based upon the verion by bob@corshamtech.com
 
-Extended by JustLostIntime@yahoo.com
+Forward by BOB:
+> Ever since reading the first year of Dr. Dobb's Journal of Computer Calisthenics and Orthodontia (yes, that was the original name of the magazine), I wanted to write a tiny BASIC interpreter using the intermediate language (IL) method. The first couple years of DDJ printed source code to several BASICs but none of them used IL.
 
-Ever since reading the first year of Dr. Dobb's Journal of Computer Calisthenics and Orthodontia (yes, that was the original name of the magazine), I wanted to write a tiny BASIC interpreter using the intermediate language (IL) method. The first couple years of DDJ printed source code to several BASICs but none of them used IL.
-
-Well, the idea was always in the back of my mind, so one day I re-read the articles, found some good web pages about the topic, and started writing my own in 6502 assembly language. While it can easily be argued that this was not a good use of my time, it was fun and very satisfying, reminding me of the days when I dreamed of having a high level language on my KIM-1 computer.
+> Well, the idea was always in the back of my mind, so one day I re-read the articles, found some good web pages about the topic, and started writing my own in 6502 assembly language. While it can easily be argued that this was not a good use of my time, it was fun and very satisfying, reminding me of the days when I dreamed of having a high level language on my KIM-1 computer.
 
 Now supports both upper and lower case characters for commands and variables.
 
@@ -34,9 +34,9 @@ Licensed under GNU GPLv3.
 
 There are 26 integer variables named A to Z., An exit code Variable for tasks ^ and finally an @[location-pointer] may be used to access any of the unused memory locations as integers while the program is running.
 
-Variables may be subscripted var[\<expr\>]. Any Variable may be subscripted up to end of the variable SET. For example A may have 1 to 26 subscripts representing A-Z in the variable set. B may have subscripts 1 to 25 representing b to z and so forth up to Z which may only have a single subscript 1 . Subscripts start at 1.
+Variables may be sub-scripted var[\<expr\>]. Any Variable may be sub-scripted up to end of the variable SET. For example A may have 1 to 26 subscripts representing A-Z in the variable set. B may have subscripts 1 to 25 representing b to z and so forth up to Z which may only have a single subscript 1 . Subscripts start at 1.
 
-Tasks may access other tasks Variables with the following notation
+Tasks may access an other tasks Variables with the following notation:
 
 \<PID-Variable\>!\<Variable-Name\>[Subscript] . Subscript is optional.
 
@@ -59,9 +59,9 @@ PID - Represents the Process ID of the current task.
 
 Currently some multiple of 25.
 
-TRUE Represents the value -1 or hex $FFFF
+TRUE : Represents the value -1 or hex $FFFF
 
-FALSE Represents the value 0
+FALSE : Represents the value 0
 
 Parameters Passed to a GOSUB or TASK may be accessed using the # variable
 
@@ -72,15 +72,15 @@ Example:
 
 See Task Section for details
 
-The Firsts task is always PID = 0 so any task may refer to the main tasks variables using : x=0 : x!A ….. notation.
+The Firsts or primary task is always PID = 0 so any task may refer to the main tasks variables using : x=0 : x!A ….. notation.
 
-Using @ to access memory locations as integer values. @[0] is the first integer location after the space used by the program, The maximum dimension is dependent upon the size of the computers memory.
+Using @ to access memory locations as integer values. @[0] is the first integer location after the space used by the program, The maximum dimension is dependent upon the size of the computers memory. When using the emulator it is up to the address $deff/2 .
 
 # Multi Statement lines
 
 A colon may be used to place more than one statement on a line.
 
-Any line starting with an if statement execute all then and following statements on that line until CR is reached.
+Any line starting with an if statement will execute the **THEN** clause and all **:** separated statements on the line will be considered to be part of the **THEN** clause.
 
 Examples:
 
@@ -90,13 +90,15 @@ Any line may contain any number of statements
 
 if \<expression\> [then] \<statement\>:\<statement\>…
 
-When true everything after the THEN is executed until the end of line is reached.
+When true everything after the **THEN** is executed until the end of line is reached.
 
 When false then move to next line of code.
 
-As many statement as fit in 132 characters are permitted.
+As many colon separated statements as fit in 132 characters are permitted on each line.
 
-Putting as many statements as make sense on each line will significantly improve performance of your application.
+**HINT:**
+
+>Putting as many statements as make sense on each line will significantly improve performance of your application.
 
 ## Pseudo Compilation
 
@@ -162,14 +164,14 @@ Delete file from the disk.
 
 Returns back to the underlying OS/Monitor.
 
-##
- GOTO \<(Line Number Expression)\>
+## GOTO \<(Line Number Expression)\>
 
-Computes the value of the expression and then jumps to that line number, or the next line after it, if that specific line does not exist.
+>Computes the value of the expression and then jumps to that line number, or the next line after it, if that specific line does not exist.
 
 Example:
 
-Goto(1000+10) – everything within the brackets is an expression returning a line number.
+## Goto(1000+10) 
+>Everything within the brackets is an expression returning a line number.
 
 ## GOTO \<Valid-Line-Number| .\>
 
@@ -179,13 +181,14 @@ This type of goto is pre-computed just before the program executes. It does not 
 
 Example:
 
-Goto 1000 – this must be a valid line number. It is compiled to a direct memory transfer address just before the application executes.
+>Goto 1000 – this must be a valid line number. It is compiled to a direct memory transfer address just before the application executes.
 
 ## GOSUB \<(Line Number-expression)\>[( Parameter 1, …)]
-
 ## GOSUB \<Valid-Line-Number\>[(Parameters 1, ...)]
+## GOFN \<(Line Number-expression)\>[( Parameter 1, …)]
+## GOFN \<Valid-Line-Number\>[(Parameters 1, ...)]
 
-Compute the value of the expression and then calls a subroutine at that line, or the next line after it. Return back to the calling point with the RETURN keyword.
+Compute the value of the expression and then calls a subroutine at that line, or the next line after it. Return back to the calling point with the RETURN keyword. GOFN is required if the subroutine is used as a function and returns a value.
 
 Parameters are passed on the Stack. So are limited by the size of the stack which is also used for math. Currently 20 entries deep.
 
@@ -199,7 +202,7 @@ If the expression evaluates to a non-zero value (TRUE) then the statements follo
 
 Increments the variable by 1. Considerably faster than a=a+1
 
-## INPUT [prompt string ;] \<variable\> [,\<variable\> …]
+## INPUT [Prompt String ;] \<variable\> [,[Prompt String;]\<variable\> … ]
 
 Prints a question mark, gets the user's input, converts to a number, then saves the value to the specified variable. If a string follows the keyword then it is printed as a prompt. If the variable ends with a $ then a single character is read from the input.
 
@@ -217,7 +220,8 @@ Assigns a value to a variable. Let is not required when assigning values to a va
 
 NOTE: from Version 1.0.4 Quotes are required.
 
-Loads the specified file into memory. The file is just a text file, so you can edit programs using another editor, then load them with this command. Note that this like typing in lines at the prompt, so if there is an existing program in memory and another is loaded, they are "merged" together. Filename must match the case on the directory listing. NOTE: Quotes are not used to enclose file names.
+Loads the specified file into memory. The file is just a text file, so you can edit programs using another editor, then load them with this command. 
+**Note:** This is just like typing lines at the prompt, so if there is an existing program in memory and another is loaded, they are "merged" together. Filename must match the case on the directory listing.
 
 ## NEW
 
@@ -231,13 +235,13 @@ Sets the memory address to the specified byte value
 
 Print can have quoted strings, commas, semicolons, numbers and variables. Commas move to the next tab stop, while semicolons don't advance the cursor.
 
-Using the ? Reduces the size of the program and speeds execution.
+Using the ?, PR and Print are synonyms and since everything is tokenized therefore make no difference to program size.
 
 Print by its self prints a CR LF
 
 A comma or semi colon at the end will not output the CRLF.
 
-If an expression starts with a $ then the value is output as hex.
+If an expression starts with a $ then the value is output as hex string.
 
 If an expression starts with a % then the value is displayed as an unsigned 16 bit value.
 
@@ -245,9 +249,13 @@ If $ trails an expression the value is written as a character.
 
 Examples:
 
-? free() , %free(), $free() ----→ outputs : -22344 43192 A8B8
+>? free() , %free(), $free() ----→ outputs : -22344 43192 A8B8
 
-## PUTCH \<expression\>
+Escape control for terminal:
+
+>? 27$;"[0m"; : rem example reset all modes style and color
+
+## PUTCH(\<expression\>)
 
 Put a character to the output device. Range is 0-255
 
@@ -256,8 +264,10 @@ Put a character to the output device. Range is 0-255
 The rest of the line is ignored. It is a comment. It is not mandatory to have any text after the REM keyword. Comments made code easier to read, but they also take time to execute, so too many comments can slow down the code.
 
 ## [RETURN | RET][(Return Value expression)
+## RETURN(<value expression>)
 
 Will return to the next statement following the GOSUB which brought the program to this subroutine. Also used by tasks see Task Section.
+The value is return on the top of the math stack allowing subroutines to be used in expressions. Functions must be called using GoFN. When used inside a task it sets the exit code and stops the task.
 
 ## RUN
 
