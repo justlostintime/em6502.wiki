@@ -15,6 +15,8 @@
      em6502 -c badge6502
 ``
  . This will start the emulator loading the firmware and open the hex display.
+![image](https://user-images.githubusercontent.com/2708327/224149272-715e9de1-b052-4652-b363-7c75cc86dd5d.png)
+
  - Added a number of different ways to debug assembler source code from listing files
 
 ### Version 1.1.21 - Sep 20,2022
