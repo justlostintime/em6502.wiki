@@ -2,16 +2,19 @@
 
 ## NEW
 ### Version 1.2.4  - Mar 9, 2023
- - Many updates and fixes have been made to improve the stability and usefulness of the package
- - It now cleary required Gambas 3.18 runtime. See bellow where to find this.
- - c library is now included for cc65, with the ctmon65 monitor
- - console machine has been defined which startes the emulator withing the current terminal
-   em6502 -c console -  will start the tiny concurrent basic in the terminal
+ - Many updates and fixes have been made to improve the stability and usefulness of the package.
+ - It now cleary requires Gambas 3.18 runtime. See bellow where to find this.
+ - c library is now included for cc65, for use with the ctmon65 monitor.
+ - a console machine has been defined which startes the emulator withing the current terminal
+   `em6502 -c console` -  will start the tiny concurrent basic in the terminal.
  - Graphics device has been added to the device set, allowing 320X200 graphics, still a little rough
-   but woring on it.
+   but working on it.
  - VCF Badge emulator has been added for VCF-MW 12 6502 Badge by
-    -- Hardware design by Lee Hart
-    -- Software design by Daryl Rictor
+    >> Hardware design by Lee Hart, Software design by Daryl Rictor
+``
+     em6502 -c badge6502
+``
+ . This will start the emulator loading the firmware and open the hex display.
  - Added a number of different ways to debug assembler source code from listing files
 
 ### Version 1.1.21 - Sep 20,2022
