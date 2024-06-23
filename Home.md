@@ -2,7 +2,7 @@
 
 ## NEW
 ### Version 1.2.4  - Mar 9, 2023
- - Installation package is available from [Installation repository PPA](https://justlostintime/ppa/main).<br>
+ - Installation package is available from [Installation repository PPA](https://justlostintime/ppa).<br>
  - Many updates and fixes have been made to improve the stability and usefulness of the package.
  - It now cleary requires Gambas 3.18 runtime. See bellow where to find this.
  - c library is now included for cc65, for use with the ctmon65 monitor.
