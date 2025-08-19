@@ -1,5 +1,7 @@
 # Welcome to the 6502/65C02 Emulator DevEnv wiki!
 
+## Quick overview of em6502 ([em6502 Summary](https://github.com/justlostintime/em6502/wiki/Brief-Summary-of-em6502-65c02))
+
 ## NEW
 ### Version 1.2.4  - Mar 9, 2023
  - Installation package is available from [Installation repository PPA](https://github.com/justlostintime/ppa).<br>
